@@ -370,13 +370,10 @@
       return a;
     }
   };
-  var SHAPE_NAMES = ["ring", "doubleRing", "heart", "heart", "star", "star", "spiral", "saturn", "smiley"];
-  var SHAPED_CHANCE = 0.5; // chance a burst is a pattern; otherwise a classic sphere or willow
+  var SHAPE_NAMES = ["sphere", "ring", "doubleRing", "heart", "heart", "star", "star", "spiral", "saturn", "smiley", "willow"];
 
   function explode(x, y, c) {
-    var name = Math.random() < SHAPED_CHANCE
-      ? SHAPE_NAMES[(Math.random() * SHAPE_NAMES.length) | 0]
-      : (Math.random() < 0.3 ? "willow" : "sphere");
+    var name = SHAPE_NAMES[(Math.random() * SHAPE_NAMES.length) | 0];
     var willow = name === "willow";
     var vecs = SHAPES[willow ? "sphere" : name]();
     var shaped = name !== "sphere" && !willow;
@@ -424,7 +421,7 @@
 
     if (t > nextLaunch) {
       launch();
-      if (Math.random() < 0.4) launch();
+      if (Math.random() < 0.5) launch(); // chance of a 2nd rocket
       nextLaunch = t + 500 + Math.random() * 900;
     }
     var i, r, s;
