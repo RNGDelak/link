@@ -382,10 +382,29 @@
     if (name === "heart") c = [255, 70, 110];
     if (name === "star") c = [255, 220, 90];
     if (willow) c = [255, 200, 90];
+    // random tilt (up to ~±40° for most shapes, ±28° for the heart), size and slight stretch
+    var maxTilt = name === "heart" ? 0.5 : 0.7;
+    var tilt = (Math.random() * 2 - 1) * maxTilt;
+    var cs = Math.cos(tilt), sn = Math.sin(tilt);
+    var size = 0.85 + Math.random() * 0.35;
+    var sx = 0.9 + Math.random() * 0.2, sy = 0.9 + Math.random() * 0.2;
+    if (shaped) {
+      // nudge the burst centre a little so it is not always where the rocket stopped
+      x += (Math.random() * 2 - 1) * 24;
+      y += (Math.random() * 2 - 1) * 18;
+      base *= size;
+    }
     for (var i = 0; i < vecs.length; i++) {
       var sp = base * (shaped ? 1 : 0.35 + Math.random() * 0.65);
+      var ux = vecs[i][0], uy = vecs[i][1];
+      if (shaped) {
+        ux *= sx; uy *= sy;
+        var rx = ux * cs - uy * sn, ry = ux * sn + uy * cs;
+        ux = rx + (Math.random() - 0.5) * 0.05;
+        uy = ry + (Math.random() - 0.5) * 0.05;
+      }
       sparks.push({
-        x: x, y: y, vx: vecs[i][0] * sp, vy: vecs[i][1] * sp,
+        x: x, y: y, vx: ux * sp, vy: uy * sp,
         life: 1,
         decay: shaped ? 0.011 : willow ? 0.0045 : 0.008 + Math.random() * 0.012,
         g: willow ? 0.05 : shaped ? 0.018 : 0.035,
@@ -402,10 +421,8 @@
 
     if (t > nextLaunch) {
       launch();
-      if (Math.random() < 0.6) launch();
-      if (Math.random() < 0.3) launch();
-      if (Math.random() < 0.12) launch();
-      nextLaunch = t + 450 + Math.random() * 750;
+      if (Math.random() < 0.4) launch();
+      nextLaunch = t + 500 + Math.random() * 900;
     }
     var i, r, s;
     for (i = rockets.length - 1; i >= 0; i--) {
