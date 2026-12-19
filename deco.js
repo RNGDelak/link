@@ -4,7 +4,7 @@
  *  • 17 Dec 00:00 → 30 Dec 23:59  : Christmas (blue night, snowfall, sleigh, pine trees)
  *  • 31 Dec 00:00 → 1 Jan 23:59   : New Year (black sky, fireworks)
  *  • Any other day                : normal light theme
- *  • Bottom-left palette button   : visitor can pick Auto / Light / Dark / Christmas / New Year
+ *  • Top-left palette button   : visitor can pick Auto / Light / Dark / Christmas / New Year
  *    (choice is remembered in localStorage; "Auto" follows the calendar)
  *
  * Usage: add before </body> in index.html
@@ -292,16 +292,103 @@
       c: c
     });
   }
+  /* Each shape returns unit-ish vectors [vx, vy]; speed is applied in explode() */
+  var SHAPES = {
+    sphere: function () {
+      var n = 90, a = [];
+      for (var i = 0; i < n; i++) {
+        var ang = Math.random() * 6.2832, sp = Math.sqrt(Math.random());
+        a.push([Math.cos(ang) * sp, Math.sin(ang) * sp]);
+      }
+      return a;
+    },
+    ring: function () {
+      var n = 60, a = [];
+      for (var i = 0; i < n; i++) a.push([Math.cos(i / n * 6.2832), Math.sin(i / n * 6.2832)]);
+      return a;
+    },
+    doubleRing: function () {
+      var n = 44, a = [];
+      for (var i = 0; i < n; i++) {
+        var t = i / n * 6.2832;
+        a.push([Math.cos(t), Math.sin(t)], [Math.cos(t) * 0.55, Math.sin(t) * 0.55]);
+      }
+      return a;
+    },
+    heart: function () {
+      var n = 90, a = [];
+      for (var i = 0; i < n; i++) {
+        var t = i / n * 6.2832;
+        var x = 16 * Math.pow(Math.sin(t), 3);
+        var y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        a.push([x / 17, y / 17]);
+      }
+      return a;
+    },
+    star: function () {
+      var pts = [], i;
+      for (i = 0; i < 5; i++) {
+        var o = -Math.PI / 2 + i * 2 * Math.PI / 5;
+        pts.push([Math.cos(o), Math.sin(o)]);
+      }
+      var order = [0, 2, 4, 1, 3, 0], a = [];
+      for (i = 0; i < 5; i++) {
+        var p = pts[order[i]], q = pts[order[i + 1]];
+        for (var k = 0; k < 14; k++) {
+          var f = k / 14;
+          a.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]);
+        }
+      }
+      return a;
+    },
+    spiral: function () {
+      var n = 100, a = [];
+      for (var i = 0; i < n; i++) {
+        var f = i / n, t = f * 6.2832 * 2.5;
+        a.push([Math.cos(t) * f, Math.sin(t) * f]);
+      }
+      return a;
+    },
+    saturn: function () {
+      var a = [], i, t;
+      for (i = 0; i < 36; i++) { t = i / 36 * 6.2832; a.push([Math.cos(t) * 0.45, Math.sin(t) * 0.45]); }
+      for (i = 0; i < 56; i++) {
+        t = i / 56 * 6.2832;
+        var x = Math.cos(t) * 1.05, y = Math.sin(t) * 0.22;
+        a.push([x * 0.9659 - y * 0.2588, x * 0.2588 + y * 0.9659]); // ring tilted 15°
+      }
+      return a;
+    },
+    smiley: function () {
+      var a = [], i, t;
+      for (i = 0; i < 48; i++) { t = i / 48 * 6.2832; a.push([Math.cos(t), Math.sin(t)]); }
+      for (i = 0; i < 18; i++) { t = 0.25 * Math.PI + i / 17 * 0.5 * Math.PI; a.push([Math.cos(t) * 0.6, Math.sin(t) * 0.6]); }
+      for (i = 0; i < 4; i++) {
+        a.push([-0.32 + Math.random() * 0.08, -0.3 + Math.random() * 0.08]);
+        a.push([0.32 + Math.random() * 0.08, -0.3 + Math.random() * 0.08]);
+      }
+      return a;
+    }
+  };
+  var SHAPE_NAMES = ["sphere", "ring", "doubleRing", "heart", "heart", "star", "star", "spiral", "saturn", "smiley", "willow"];
+
   function explode(x, y, c) {
-    var n = 70 + ((Math.random() * 40) | 0);
-    var ring = Math.random() < 0.35;
-    var two = Math.random() < 0.3 ? palette[(Math.random() * palette.length) | 0] : null;
-    for (var i = 0; i < n; i++) {
-      var ang = (i / n) * 6.2832 + Math.random() * 0.1;
-      var sp = ring ? 3.2 : 1 + Math.random() * 3.6;
+    var name = SHAPE_NAMES[(Math.random() * SHAPE_NAMES.length) | 0];
+    var willow = name === "willow";
+    var vecs = SHAPES[willow ? "sphere" : name]();
+    var shaped = name !== "sphere" && !willow;
+    var base = shaped ? 3.6 : 4.2;
+    var two = !shaped && Math.random() < 0.3 ? palette[(Math.random() * palette.length) | 0] : null;
+    if (name === "heart") c = [255, 70, 110];
+    if (name === "star") c = [255, 220, 90];
+    if (willow) c = [255, 200, 90];
+    for (var i = 0; i < vecs.length; i++) {
+      var sp = base * (shaped ? 1 : 0.35 + Math.random() * 0.65);
       sparks.push({
-        x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
-        life: 1, decay: 0.008 + Math.random() * 0.012,
+        x: x, y: y, vx: vecs[i][0] * sp, vy: vecs[i][1] * sp,
+        life: 1,
+        decay: shaped ? 0.011 : willow ? 0.0045 : 0.008 + Math.random() * 0.012,
+        g: willow ? 0.05 : shaped ? 0.018 : 0.035,
         c: two && i % 2 ? two : c
       });
     }
@@ -315,8 +402,10 @@
 
     if (t > nextLaunch) {
       launch();
-      if (Math.random() < 0.4) launch();
-      nextLaunch = t + 500 + Math.random() * 900;
+      if (Math.random() < 0.6) launch();
+      if (Math.random() < 0.3) launch();
+      if (Math.random() < 0.12) launch();
+      nextLaunch = t + 450 + Math.random() * 750;
     }
     var i, r, s;
     for (i = rockets.length - 1; i >= 0; i--) {
@@ -328,7 +417,7 @@
     }
     for (i = sparks.length - 1; i >= 0; i--) {
       s = sparks[i];
-      s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.035;
+      s.vx *= 0.985; s.vy = s.vy * 0.985 + s.g;
       s.x += s.vx; s.y += s.vy; s.life -= s.decay;
       if (s.life <= 0) { sparks.splice(i, 1); continue; }
       ctx.fillStyle = "rgba(" + s.c.join(",") + "," + s.life.toFixed(2) + ")";
