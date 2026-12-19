@@ -370,10 +370,13 @@
       return a;
     }
   };
-  var SHAPE_NAMES = ["sphere", "ring", "doubleRing", "heart", "heart", "star", "star", "spiral", "saturn", "smiley", "willow"];
+  var SHAPE_NAMES = ["ring", "doubleRing", "heart", "heart", "star", "star", "spiral", "saturn", "smiley"];
+  var SHAPED_CHANCE = 0.5; // chance a burst is a pattern; otherwise a classic sphere or willow
 
   function explode(x, y, c) {
-    var name = SHAPE_NAMES[(Math.random() * SHAPE_NAMES.length) | 0];
+    var name = Math.random() < SHAPED_CHANCE
+      ? SHAPE_NAMES[(Math.random() * SHAPE_NAMES.length) | 0]
+      : (Math.random() < 0.3 ? "willow" : "sphere");
     var willow = name === "willow";
     var vecs = SHAPES[willow ? "sphere" : name]();
     var shaped = name !== "sphere" && !willow;
@@ -415,7 +418,7 @@
   function drawFireworks(t) {
     // fade previous frame to leave trails
     ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "rgba(0,0,0,0.22)";
+    ctx.fillStyle = "rgba(0,0,0,0.14)"; // lower = longer trails
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = "lighter";
 
