@@ -83,14 +83,14 @@
   /* ---------- CSS ---------- */
   var css = [
     /* palette button + menu (always available) */
-    "#themeBtn{position:fixed;left:16px;bottom:16px;z-index:10000;width:48px;height:48px;border-radius:50%;",
-    "border:1px solid rgba(0,0,0,.2);background:#fff;color:#333;cursor:pointer;display:flex;align-items:center;justify-content:center;",
-    "box-shadow:0 2px 10px rgba(0,0,0,.25);padding:0;transition:transform .15s}",
-    "#themeBtn:hover{transform:scale(1.08)}",
+    "#themeBtn{position:fixed;left:12px;top:12px;z-index:10000;width:42px;height:42px;border-radius:50%;",
+    "border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.55);color:#333;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:.75;cursor:pointer;display:flex;align-items:center;justify-content:center;",
+    "box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0;transition:transform .15s,opacity .15s}",
+    "#themeBtn:hover,#themeBtn[aria-expanded=true]{transform:scale(1.06);opacity:1}",
     "#themeBtn:focus-visible,#themeMenu button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}",
-    "#themeBtn svg{width:26px;height:26px}",
-    "#themeMenu{position:fixed;left:16px;bottom:72px;z-index:10000;min-width:190px;padding:6px;border-radius:12px;",
-    "background:#fff;color:#222;border:1px solid rgba(0,0,0,.15);box-shadow:0 6px 24px rgba(0,0,0,.3);display:none;font:14px Arial,sans-serif}",
+    "#themeBtn svg{width:22px;height:22px}",
+    "#themeMenu{position:fixed;left:12px;top:62px;z-index:10000;min-width:190px;transform-origin:top left;padding:6px;border-radius:12px;",
+    "background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#222;border:1px solid rgba(0,0,0,.15);box-shadow:0 6px 24px rgba(0,0,0,.3);display:none;font:14px Arial,sans-serif}",
     "#themeMenu.open{display:block}",
     "#themeMenu .tm-title{padding:6px 10px 4px;font-weight:bold;font-size:12px;opacity:.65}",
     "#themeMenu button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;border:0;background:none;color:inherit;",
@@ -151,10 +151,10 @@
     "html.theme-dark span[style*='color: red']{color:#ff7b7b!important}",
 
     /* dark menus for dark themes */
-    "html.theme-christmas #themeBtn{background:#3547bd;color:#fff;border-color:rgba(255,255,255,.5)}",
-    "html.theme-newyear #themeBtn,html.theme-dark #themeBtn{background:#1a1a1a;color:#fff;border-color:rgba(255,255,255,.4)}",
-    "html.theme-christmas #themeMenu{background:#1f2c8c;color:#fff;border-color:rgba(255,255,255,.3)}",
-    "html.theme-newyear #themeMenu,html.theme-dark #themeMenu{background:#151515;color:#fff;border-color:rgba(255,255,255,.25)}",
+    "html.theme-christmas #themeBtn{background:rgba(53,71,189,.55);color:#fff;border-color:rgba(255,255,255,.4)}",
+    "html.theme-newyear #themeBtn,html.theme-dark #themeBtn{background:rgba(26,26,26,.55);color:#fff;border-color:rgba(255,255,255,.3)}",
+    "html.theme-christmas #themeMenu{background:rgba(31,44,140,.9);color:#fff;border-color:rgba(255,255,255,.3)}",
+    "html.theme-newyear #themeMenu,html.theme-dark #themeMenu{background:rgba(21,21,21,.9);color:#fff;border-color:rgba(255,255,255,.25)}",
 
     "@media (prefers-reduced-motion:reduce){#themeSleigh{animation:none;left:calc(50% - 85px)}}",
     "@media (max-width:600px){#themeSleigh{width:120px}html.theme-christmas body,html.theme-newyear body{padding-bottom:110px}}"
@@ -364,10 +364,10 @@
     root.classList.add("theme-" + theme);
 
     var now = new Date();
-    if (theme === "christmas") greeting.textContent = "Merry Christmas! 🎄 =)";
+    if (theme === "christmas") greeting.textContent = "🎄 Merry Christmas! Glad you're having a lovely time!";
     else if (theme === "newyear") {
       var yr = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
-      greeting.textContent = "Happy New Year " + yr + "! 🎆. Horray!!";
+      greeting.textContent = "🎆 Happy New Year " + yr + "! Horray!!";
     }
 
     if (theme === mode) return;
