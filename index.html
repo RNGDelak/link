@@ -20,6 +20,7 @@
     <meta property="og:image" content="https://cdn.jsdelivr.net/gh/RNGDelak/link@main/Thumnail/FAVICON.PNG">
 
     <style>
+        html { scroll-behavior: smooth; }
         mark {
             background: yellow;
         }
@@ -133,6 +134,7 @@
                 href="https://forms.gle/iqoBbRkW4tFWgVF36">Report Bug form</a><br>
             <span style="color: LightBlue; font-weight: bold;">If you’re new, start by exploring the tabs above. When you’re
                 ready to go deeper, check out the ‘See More’ section!</span>
+            <a href="#ordinal-tools">Ordinal Analysis Helper Tool (New!)</a>
             <br><br>
             <span id="Facts">Although Hardy hierachy is much weaker than Fast Growing hierachy , both will end up equalvalent at limit point ε<sub>0</sub> : H<sub>ε<sub>0</sub></sub>(n) ~ f<sub>ε<sub>0</sub></sub>(n) (do some analysis and it will be very surprising!)</span>
         </div>
@@ -562,6 +564,27 @@
                         sheet</a>
                 </div>
             </article>   
+        </section>
+
+        <section class="section" id="ordinal-tools">
+            <h2>Ordinal Analysis Helper Tool (New section!!!)</h2>
+
+            <article class="project">
+                <div class="project-info">
+                    Parent Ordinal Finder. Well, the purpose of this tool is to find the ordinal whose limit is your analysed ordinals (a sequence of ordinals approaching a certain limit).<br>
+                    Well, this is significant, because this is one of the most important steps when performing a transfinite jump (aka. ω+1, ω+2, ω+3,... to ω*2).<br>
+                    If this step goes wrong, for example, you picked an ordinal whose expansion in fact expands into your expected ordinals, but is not standard, then all of the upcoming ordinals also get wrong, since they rely on that result.<br>
+                    This happens frequently. For example, the ordinals (0)(1,1)(2)(1,1)(2)(3,1) and (0)(1,1)(2)(3,1) are both equal to ε<sub>ε<sub>0</sub></sub>, but only the shorter one is standard. Trying to analyse the non-standard one leads to getting stuck right at the next transfinite jump, ζ<sub>0</sub>.<br>
+                    Here is the tool: <a target="_blank" href="https://rngdelak.github.io/parent-ordinal-finder">Open helper tool</a>. It is vital to check whether the ordinal system you want to analyse meets the criteria first. If not, don't use it.
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="project-info">
+                    Ordinal Standardness Checker. This program is a small part of the above. But it is so interesting that it could be another website, as a <b>Generalized Ordinal Standardness Checker</b>.
+                    Here is the tool: <a target="_blank" href="https://rngdelak.github.io/ordinal-standardness-checker/">Open helper tool</a>. Once again, It is vital to check whether the ordinal system you want to analyse meets the criteria first. If not, don't use it.
+                </div>
+            </article>
         </section>
 
         <section class="section">
